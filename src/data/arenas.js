@@ -47,6 +47,10 @@ const ARENAS = [
             { x: 480, y: 403, width: 192, height: 24 },
 
             // Pequeñas: sprite individual
+            //Width = 32 porque el tile es de 16x16
+            // Pero es x2 porque la resolución de pantalla
+            // Es para tiles de 32x32
+
             { x: 150, y: 407, width: 32, height: 24 },
             { x: 250, y: 407, width: 32, height: 24 },
             { x: 350, y: 407, width: 32, height: 24 },
