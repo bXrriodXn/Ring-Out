@@ -5,6 +5,7 @@ class GameScene extends Phaser.Scene {
     }
 
     create() {
+        
 
         // Establecemos el fondo
         this.cameras.main.setBackgroundColor('#172638');
@@ -73,6 +74,7 @@ class GameScene extends Phaser.Scene {
         this.arenaPlatforms = [];
         this.arenaColliders = [];
         this.arenaHazards = [];
+        this.arenaDecorations = [];
         this.hazardHits = { bolt: false, rivet: false };
 
         // Marcadores visuales de rondas        
@@ -284,6 +286,8 @@ class GameScene extends Phaser.Scene {
         // Eliminar colisiones y objetos de la arena anterior
         this.arenaColliders.forEach(collider => collider.destroy());
         this.arenaPlatforms.forEach(platform => platform.destroy());
+        this.arenaDecorations.forEach(item => item.destroy());
+    
         
         // Para que no queden círculos flotando al 
         // cambiar de arena o comenzar otra ronda.
@@ -305,8 +309,8 @@ class GameScene extends Phaser.Scene {
         this.arenaHazards = [];        
         this.arenaColliders = [];
         this.arenaPlatforms = [];
+        this.arenaDecorations = []; //Para poner tiles encima
         this.weaponPickups = [];
-
         this.hazardHits = { bolt: false, rivet: false };
 
         this.currentArena = arena;
@@ -328,6 +332,13 @@ class GameScene extends Phaser.Scene {
 
             this.physics.add.existing(platform, true);
             platform.body.updateFromGameObject();
+
+            // Usar sprites en Pasarela y rectángulos en Entrenamiento
+            if (arena.id === 'walkway' ||  'training') {
+                platform.setVisible(false);
+                this.createPasarelaVisual(data);
+            }
+
 
             platform.body.checkCollision.down = false;
             platform.body.checkCollision.left = false;
@@ -477,6 +488,49 @@ class GameScene extends Phaser.Scene {
     }
 
 
+    
+    createPasarelaVisual(data) {
+        const scale = 2;
+        const tileWidth = 16 * scale;
+        const top = data.y - data.height / 2;
+
+        // Plataformas pequeñas
+        if (data.width === tileWidth) {
+            const single = this.add.image(
+                data.x, top, 'pasarelaSingle'
+            )
+            .setOrigin(0.5, 0)
+            .setScale(scale)
+            .setDepth(-1);
+
+            this.arenaDecorations.push(single);
+            return;
+        }
+
+        // Plataformas grandes
+        const count = data.width / tileWidth;
+        const startX = data.x - data.width / 2 + tileWidth / 2;
+
+        for (let i = 0; i < count; i++) {
+            const frame = i === 0 ? 0
+                : i === count - 1 ? 2 : 1;
+
+            const tile = this.add.sprite(
+                startX + i * tileWidth,
+                top,
+                'pasarelaTiles',
+                frame
+            )
+            .setOrigin(0.5, 0)
+            .setScale(scale)
+            .setDepth(-1);
+
+            this.arenaDecorations.push(tile);
+        }
+    }
+
+
+
     // Método que genera cuatro círculos pequeños
     // que salen de los pies, se dispersan y desaparecen.
     // Se eliminan automáticamente al terminar su animación.
@@ -521,7 +575,6 @@ class GameScene extends Phaser.Scene {
             resumeKey: this.controls[player].pause
         });
     }
-
 
     startCountdown() {
         this.physics.pause();
@@ -698,6 +751,7 @@ class GameScene extends Phaser.Scene {
         this.physics.resume();
         this.roundActive = true;
     }
+
 
 
 }

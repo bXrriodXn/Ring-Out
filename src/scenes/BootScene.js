@@ -57,6 +57,19 @@ class BootScene extends Phaser.Scene {
     this.load.image('hudBolt', 'assets/sprites/hud_bolt_base_276x146.png');
     this.load.image('hudRivet', 'assets/sprites/hud_rivet_base_276x146.png');
 
+
+    // Plataformas 3x1
+    this.load.spritesheet('pasarelaTiles',
+        'assets/tiles/ringout_pasarela.png',
+        { frameWidth: 16, frameHeight: 16 }
+    );
+
+    //Plataformas pequeñas 1x1
+    this.load.image('pasarelaSingle',
+        'assets/tiles/ringout_pasarelaSingle.png'
+    );
+    
+
 }
 
 

@@ -3,7 +3,7 @@ const WEAPONS = {
     none: {
         label: 'Sin arma',
         force: 200,
-        reach: 70,
+        reach: 50,
         cooldown: 350
     },
 
@@ -32,6 +32,6 @@ const WEAPONS = {
         label: 'Martillo',
         force: 950,
         reach: 80,
-        cooldown: 900
+        cooldown: 990
     }
 };

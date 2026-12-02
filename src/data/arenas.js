@@ -7,14 +7,14 @@ const ARENAS = [
         fallLimit: 620,
 
         playerSpawns: {
-            bolt: { x: 300, y: 350 },
-            rivet: { x: 660, y: 350 }
+            bolt: { x: 300, y: 370 },
+            rivet: { x: 660, y: 370 }
         },
 
         platforms: [
-            { x: 480, y: 445, width: 680, height: 24 },
-            { x: 280, y: 310, width: 200, height: 18 },
-            { x: 680, y: 310, width: 200, height: 18 }
+            { x: 480, y: 453, width: 672, height: 24 },
+            { x: 270, y: 303, width: 192, height: 24 },
+            { x: 690, y: 303, width: 192, height: 24 }
         ],
 
         weaponSpawns: [
@@ -35,32 +35,27 @@ const ARENAS = [
             rivet: { x: 910, y: 240 }
         },
 
+        
         platforms: [
-            { x: 50, y: 400, width: 100, height: 18 },
-            { x: 910, y: 400, width: 100, height: 18 },
+            // Laterales: 3 piezas
+            { x: 50, y: 403, width: 96, height: 24 },
+            { x: 910, y: 403, width: 96, height: 24 },
 
+            // Centrales: 6 piezas
+            { x: 480, y: 203, width: 192, height: 24 },
+            { x: 480, y: 303, width: 192, height: 24 },
+            { x: 480, y: 403, width: 192, height: 24 },
 
-            // Centrales
-            { x: 480, y: 200, width: 180, height: 18 },
+            // Pequeñas: sprite individual
+            { x: 150, y: 407, width: 32, height: 24 },
+            { x: 250, y: 407, width: 32, height: 24 },
+            { x: 350, y: 407, width: 32, height: 24 },
 
-            { x: 480, y: 300, width: 180, height: 18 },
-
-            { x: 480, y: 400, width: 180, height: 18 },
-
-
-
-            //Chiquitinas
-            { x: 150, y: 400, width: 40, height: 10 },
-            { x: 250, y: 400, width: 40, height: 10 },
-            { x: 350, y: 400, width: 40, height: 10 },
-            
-
-
-            { x: 610, y: 400, width: 40, height: 10 },
-            { x: 710, y: 400, width: 40, height: 10 },
-            { x: 810, y: 400, width: 40, height: 10 },
-            
+            { x: 610, y: 407, width: 32, height: 24 },
+            { x: 710, y: 407, width: 32, height: 24 },
+            { x: 810, y: 407, width: 32, height: 24 }
         ],
+
 
         weaponSpawns: [
             { x: 450, y: 150},
