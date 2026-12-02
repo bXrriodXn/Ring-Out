@@ -9,6 +9,11 @@ class HelpScene extends Phaser.Scene {
         const centerX = this.scale.width / 2;
         const centerY = this.scale.height / 2;
 
+        // Obtener los controles actuales de ambos jugadores
+        const controls = loadGameSettings().controls;
+        const boltKeys = controls.bolt;
+        const rivetKeys = controls.rivet;
+
          // Fondo del menú
         const fondo = this.add.image(centerX, centerY, 'fondoMenu');
         fondo.setDisplaySize(this.scale.width, this.scale.height);
@@ -57,42 +62,45 @@ class HelpScene extends Phaser.Scene {
             .setStrokeStyle(2, 0xff5577);
 
         // Controles de Bolt
-        this.add.text(255, 215, 'BOLT', {
+        // Se muestra el control actualizado
+
+
+        const boltText = `BOLT
+        IZQUIERDA: ${keyLabel(boltKeys.left)}
+        DERECHA: ${keyLabel(boltKeys.right)}
+        SALTAR: ${keyLabel(boltKeys.jump)}
+        ATACAR: ${keyLabel(boltKeys.attack)}
+        PAUSA: ${keyLabel(boltKeys.pause)}`;
+
+          // Controles de Rivet
+        const rivetText = `RIVET
+        IZQUIERDA: ${keyLabel(rivetKeys.left)}
+        DERECHA: ${keyLabel(rivetKeys.right)}
+        SALTAR: ${keyLabel(rivetKeys.jump)}
+        ATACAR: ${keyLabel(rivetKeys.attack)}
+        PAUSA: ${keyLabel(rivetKeys.pause)}`;
+
+        // Mostrar controles de Rivet
+        this.add.text(610, 305, rivetText, {
             fontFamily: 'Arial',
-            fontSize: '26px',
-            color: '#38caff'
+            fontSize: '20px',
+            color: '#ff5577',
+            align: 'left',
+            lineSpacing: 8
         }).setOrigin(0.5);
 
-        this.add.text(110, 250,
-            'A / D  -  Moverse\n' +
-            'W  -  Saltar\n' +
-            'Espacio  -  Atacar\n' +
-            'Esc  -  Pausa', {
-                fontFamily: 'Arial',
-                fontSize: '19px',
-                color: '#ffffff',
-                lineSpacing: 10
-            }
-        );
 
-        // Controles de Rivet
-        this.add.text(705, 215, 'RIVET', {
+        // Mostrar controles de Bolt
+        this.add.text(170, 305,boltText, {
             fontFamily: 'Arial',
-            fontSize: '26px',
-            color: '#ff5577'
+            fontSize: '20px',
+            color: '#38caff',
+            align: 'left',
+            lineSpacing: 8
         }).setOrigin(0.5);
+        
+             
 
-        this.add.text(560, 250,
-            'Flechas  -  Moverse\n' +
-            'Flecha arriba  -  Saltar\n' +
-            'Enter  -  Atacar\n' +
-            'P  -  Pausa', {
-                fontFamily: 'Arial',
-                fontSize: '19px',
-                color: '#ffffff',
-                lineSpacing: 10
-            }
-        );
 
         // Botón para volver
         const backButton = this.add.rectangle(
