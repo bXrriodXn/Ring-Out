@@ -59,27 +59,73 @@ class PauseScene extends Phaser.Scene {
             }
         ).setOrigin(0.5);
 
-        // Volver al menú principal
-        const back = this.add.rectangle(
-            centerX, 370, 280, 48, 0x263e52
-        ).setStrokeStyle(2, 0x5aa5ce);
+        // Botón para volver
+        // VOLVER AL MENU
+        const menuButton = this.add.sprite(centerX, 350, 'navButtons', 4)
+            .setScale(2)
+            .setInteractive({ useHandCursor: true });
 
-        this.add.text(centerX, 370, 'VOLVER AL MENU', {
-            fontFamily: 'Arial',
-            fontSize: '19px',
-            color: '#ffffff'
-        }).setOrigin(0.5);
+        menuButton.on('pointerover', () => {
+            menuButton.setFrame(5);
+        });
 
-        back.setInteractive({ useHandCursor: true });
+        menuButton.on('pointerout', () => {
+            menuButton.setFrame(4);
+        });
 
-        back.on('pointerover', () => back.setFillStyle(0x3b6481));
-        back.on('pointerout', () => back.setFillStyle(0x263e52));
-
-        back.on('pointerdown', () => {
+        menuButton.on('pointerdown', () => {
             this.sound.play('sfxBack', { volume: 0.6 });
             this.scene.stop('GameScene');
             this.scene.start('MenuScene');
         });
+
+        // Botón reiniciar partida
+            const restartButton = this.add.sprite(centerX + 100, 350, 'navButtons', 2)
+                .setScale(2)
+                .setInteractive({ useHandCursor: true });
+
+            restartButton.on('pointerover', () => {
+                restartButton.setFrame(3);
+            });
+
+            restartButton.on('pointerout', () => {
+                restartButton.setFrame(2);
+            });
+
+            restartButton.on('pointerdown', () => {
+                this.sound.play('sfxClick', { volume: 0.7 });
+
+                this.scene.stop('GameScene');
+                this.scene.start('GameScene');
+            });
+
+    
+
+         // Botón volver con flecha roja
+            const backButton = this.add.sprite(
+                centerX - 100, 350, 'navButtons', 0
+            )
+            .setScale(2)
+            .setInteractive({ useHandCursor: true });
+
+            // Efecto hover
+            backButton.on('pointerover', () => {
+                backButton.setFrame(1);
+            });
+
+            backButton.on('pointerout', () => {
+                backButton.setFrame(0);
+            });
+
+            // Volver al Juego
+            backButton.on('pointerdown', () => {
+                this.sound.play('sfxBack', { volume: 0.6 });
+                this.scene.resume('GameScene');
+                this.scene.stop();
+            });
+
+
+
 
         // Solo la tecla del jugador que pausó permite continuar
         const onKeyDown = (event) => {

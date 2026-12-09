@@ -220,12 +220,22 @@ class SettingsScene extends Phaser.Scene {
         });
 
         // RESTABLECER
-        createButton(345, 505, 230, 42, 'RESTABLECER', () => {
+       const resetButton = this.add.sprite(centerX -50, 485, 'navButtons', 2)
+            .setScale(2)
+            .setInteractive({ useHandCursor: true });
 
+        resetButton.on('pointerover', () => {
+            resetButton.setFrame(3);
+        });
+
+        resetButton.on('pointerout', () => {
+            resetButton.setFrame(2);
+        });
+
+        resetButton.on('pointerdown', () => {
             this.sound.play('sfxClick', { volume: 0.7 });
 
             const defaults = defaultGameSettings();
-
 
             settings.volume = defaults.volume;
             settings.controls = defaults.controls;
@@ -245,7 +255,19 @@ class SettingsScene extends Phaser.Scene {
         });
 
         // VOLVER AL MENU
-        createButton(615, 505, 230, 42, 'VOLVER AL MENU', () => {
+        const menuButton = this.add.sprite(centerX + 50, 485, 'navButtons', 4)
+            .setScale(2)
+            .setInteractive({ useHandCursor: true });
+
+        menuButton.on('pointerover', () => {
+            menuButton.setFrame(5);
+        });
+
+        menuButton.on('pointerout', () => {
+            menuButton.setFrame(4);
+        });
+
+        menuButton.on('pointerdown', () => {
             this.sound.play('sfxBack', { volume: 0.6 });
             this.scene.start('MenuScene');
         });

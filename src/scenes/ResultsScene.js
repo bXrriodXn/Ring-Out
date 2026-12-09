@@ -13,6 +13,7 @@ class ResultsScene extends Phaser.Scene {
     create() {
         const centerX = this.scale.width / 2;
         const winnerColor = this.winner === 'bolt' ? '#38caff' : '#ff5577';
+        const winnerColorHex = this.winner === 'bolt'? 0x38caff : 0xff5577;
 
 
         // Fondo del menú principal
@@ -43,25 +44,51 @@ class ResultsScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
         // Panel central
-        this.add.rectangle(centerX, 260, 620, 260, 0x263e52)
-            .setStrokeStyle(2, 0x5aa5ce);
+        // Marco exterior con brillo del ganador
+        this.add.rectangle(
+            centerX, 285, 656, 302, winnerColorHex, 0.12
+        ).setStrokeStyle(5, winnerColorHex);
+
+        // Panel interior
+        this.add.rectangle(
+            centerX, 285, 640, 286, 0x263e52, 0.97
+        ).setStrokeStyle(2, winnerColorHex);
+
+        // Franja superior decorativa
+        this.add.rectangle(
+            centerX, 153, 640, 16, winnerColorHex, 0.22
+        );
+
+        // Separador entre victoria y marcador
+        this.add.rectangle(
+            centerX, 253, 210, 2, winnerColorHex, 0.65
+        );
 
         // Ganador
-        this.add.text(centerX, 195, `VICTORIA DE ${this.winner.toUpperCase()}`, {
+        this.add.text(centerX, 220, `VICTORIA DE ${this.winner.toUpperCase()}`, {
             fontFamily: 'Arial',
-            fontSize: '30px',
+            fontSize: '32px',
             color: winnerColor,
             fontStyle: 'bold'
         }).setOrigin(0.5);
 
         // Marcador definitivo
+       // Etiqueta pequeña
+        this.add.text(centerX, 285, 'MARCADOR FINAL', {
+            fontFamily: 'Arial',
+            fontSize: '16px',
+            color: '#d8e3ea'
+        }).setOrigin(0.5);
+
+        // Marcador definitivo
         this.add.text(
-            centerX, 270,
-            `BOLT  ${this.scores.bolt}  -  ${this.scores.rivet}  RIVET`,
+            centerX, 325,
+            `${this.scores.bolt}  -  ${this.scores.rivet}`,
             {
                 fontFamily: 'Arial',
-                fontSize: '28px',
-                color: '#ffffff'
+                fontSize: '42px',
+                color: '#ffffff',
+                fontStyle: 'bold'
             }
         ).setOrigin(0.5);
 
@@ -85,30 +112,93 @@ class ResultsScene extends Phaser.Scene {
             bolt.y += 15;  // Si pierde Bolt
         }
 
-        // Función para crear botones
-        const createButton = (x, text, target) => {
-            const button = this.add.rectangle(x, 445, 250, 50, 0x263e52)
-                .setStrokeStyle(2, 0x5aa5ce)
+        // Corona del ganador
+        
+        // Corona del ganador con glow y flotación
+        const winnerSprite = this.winner === 'bolt' ? bolt : rivet;
+        const crownFrame = this.winner === 'bolt' ? 0 : 1;
+        const glowColor = this.winner === 'bolt' ? 0x38caff : 0xff5577;
+
+        const crownGroup = this.add.container(
+            winnerSprite.x,
+            winnerSprite.y - 77
+        ).setDepth(10);
+
+        // Resplandor dorado detrás de la corona
+        const glow = this.add.circle(
+            0, 0, 28, glowColor, 0.25
+        ).setScale(1.5);
+
+        const crown = this.add.sprite(
+            0, 0, 'crowns', crownFrame
+        );
+
+        crownGroup.add([glow, crown]);
+
+        // Latido del resplandor
+        this.tweens.add({
+            targets: glow,
+            scale: 1.1,
+            alpha: 0.42,
+            duration: 850,
+            ease: 'Sine.easeInOut',
+            yoyo: true,
+            repeat: -1
+        });
+
+        // Movimiento flotante de la corona y el glow
+        this.tweens.add({
+            targets: crownGroup,
+            y: crownGroup.y - 7,
+            duration: 1100,
+            ease: 'Sine.easeInOut',
+            yoyo: true,
+            repeat: -1
+        });
+
+
+
+        // Botones de navegación
+        const createButton = (x, frame, text, target) => {
+            const button = this.add.sprite(x, 445, 'navButtons', frame)
+                .setScale(2)
                 .setInteractive({ useHandCursor: true });
 
-            this.add.text(x, 445, text, {
+            // Efecto hover
+            button.on('pointerover', () => {
+                button.setFrame(frame + 1);
+            });
+
+            button.on('pointerout', () => {
+                button.setFrame(frame);
+            });
+
+            // Texto debajo del botón
+            this.add.text(x, 495, text, {
                 fontFamily: 'Arial',
-                fontSize: '19px',
-                color: '#ffffff'
+                fontSize: '17px',
+                color: '#ffffff',
+                fontStyle: 'bold'
             }).setOrigin(0.5);
 
-            button.on('pointerover', () => button.setFillStyle(0x3b6481));
-            button.on('pointerout', () => button.setFillStyle(0x263e52));
+            // Acción
             button.on('pointerdown', () => {
-                const sound = target === 'MenuScene' ? 'sfxBack' : 'sfxClick';
+                const sound = target === 'MenuScene'
+                    ? 'sfxBack'
+                    : 'sfxClick';
 
                 this.sound.play(sound, { volume: 0.6 });
                 this.scene.start(target);
             });
-            
         };
 
-        createButton(330, 'REVANCHA', 'GameScene');
-        createButton(630, 'VOLVER AL MENU', 'MenuScene');
+        // Amarillo: revancha
+        createButton(330, 2, 'REVANCHA', 'GameScene');
+
+        // Azul: menú principal
+        createButton(630, 4, 'MENU PRINCIPAL', 'MenuScene');
+
+
+       
     }
 }

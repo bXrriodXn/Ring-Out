@@ -81,30 +81,21 @@ class CreditsScene extends Phaser.Scene {
         ).setOrigin(0.5);
 
         // Botón volver
-        const backButton = this.add.rectangle(
-            centerX, 485, 250, 45, 0x263e52
-        );
+        // VOLVER AL MENU
+        const menuButton = this.add.sprite(centerX, 485, 'navButtons', 4)
+            .setScale(2)
+            .setInteractive({ useHandCursor: true });
 
-        backButton.setStrokeStyle(2, 0x5aa5ce);
-
-        this.add.text(centerX, 485, 'VOLVER AL MENU', {
-            fontFamily: 'Arial',
-            fontSize: '19px',
-            color: '#ffffff'
-        }).setOrigin(0.5);
-
-        backButton.setInteractive({ useHandCursor: true });
-
-        backButton.on('pointerover', () => {
-            backButton.setFillStyle(0x3b6481);
+        menuButton.on('pointerover', () => {
+            menuButton.setFrame(5);
         });
 
-        backButton.on('pointerout', () => {
-            backButton.setFillStyle(0x263e52);
+        menuButton.on('pointerout', () => {
+            menuButton.setFrame(4);
         });
 
-        backButton.on('pointerdown', () => {
-             this.sound.play('sfxBack', { volume: 0.6 });
+        menuButton.on('pointerdown', () => {
+            this.sound.play('sfxBack', { volume: 0.6 });
             this.scene.start('MenuScene');
         });
     }
