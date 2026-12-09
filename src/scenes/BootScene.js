@@ -68,7 +68,23 @@ class BootScene extends Phaser.Scene {
     this.load.image('pasarelaSingle',
         'assets/tiles/ringout_pasarelaSingle.png'
     );
+
+    this.load.spritesheet('rondas', 'assets/sprites/rondas.png', {
+        frameWidth: 130,
+        frameHeight: 34
+    });
+
+    this.load.spritesheet('navButtons', 'assets/sprites/botonesNavegacion.png', {
+        frameWidth: 44,
+        frameHeight: 28
+    });
     
+    this.load.spritesheet('crowns','assets/sprites/coronas.png',
+    {
+        frameWidth: 64,
+        frameHeight: 64
+    }
+    );
 
 }
 

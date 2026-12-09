@@ -31,8 +31,8 @@ const ARENAS = [
         fallLimit: 620,
 
         playerSpawns: {
-            bolt: { x: 50, y: 240 },
-            rivet: { x: 910, y: 240 }
+            bolt: { x: 50, y: 340 },
+            rivet: { x: 910, y: 340 }
         },
 
         

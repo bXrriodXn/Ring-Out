@@ -47,7 +47,7 @@ class GameScene extends Phaser.Scene {
         );
        
         // Título
-        this.arenaNameText = this.add.text(480, 55, 'ARENA', {
+        this.arenaNameText = this.add.text(480, 70, 'ARENA', {
             fontFamily: 'Arial',
             fontSize: '28px',
             color: '#ffffff'
@@ -163,14 +163,21 @@ class GameScene extends Phaser.Scene {
             ).setScale(hudScale).setDepth(102).setVisible(false)
         };
 
-        // Mensajes de ronda
-        this.roundMessage = this.add.text(480, 20, 'RONDA 1', {
-            fontFamily: 'Arial',
-            fontSize: '21px',
-            color: '#ffcc66',
-            align: 'center'
-        }).setOrigin(0.5);
+        // Indicador de ronda con sprites
+        this.roundImage = this.add.sprite(
+            480, 30, 'rondas', 0
+        ).setDepth(150);
 
+        this.roundMessage = this.add.text(480, 60, '', {
+            fontFamily: 'Arial',
+            fontSize: '19px',
+            fontStyle: 'bold',
+            color: '#ffcc66',
+            stroke: '#172638',
+            strokeThickness: 4,
+            align: 'center',
+            wordWrap: { width: 340 }
+        }).setOrigin(0.5).setDepth(150).setVisible(false);
      
         // Controles configurados
         this.controls = loadGameSettings().controls;
@@ -314,7 +321,19 @@ class GameScene extends Phaser.Scene {
         this.hazardHits = { bolt: false, rivet: false };
 
         this.currentArena = arena;
-        this.arenaNameText.setText(arena.name);
+
+        // Mostrar el nombre de la arena durante 3 segundos
+        this.arenaNameText.setText(arena.name).setVisible(true);
+        this.roundMessage.setVisible(false);
+
+        // Cancelar temporizador anterior, si existe
+        if (this.arenaNameTimer) {
+            this.arenaNameTimer.remove();
+        }
+
+        this.arenaNameTimer = this.time.delayedCall(3000, () => {
+            this.arenaNameText.setVisible(false);
+        });
 
         // Mostrar el fondo correspondiente a cada arena
         this.trainingBackground.setVisible(arena.id === 'training');
@@ -334,7 +353,7 @@ class GameScene extends Phaser.Scene {
             platform.body.updateFromGameObject();
 
             // Usar sprites en Pasarela y rectángulos en Entrenamiento
-            if (arena.id === 'walkway' ||  'training') {
+            if (arena.id === 'walkway' ||  arena.id === 'training') {
                 platform.setVisible(false);
                 this.createPasarelaVisual(data);
             }
@@ -683,6 +702,28 @@ class GameScene extends Phaser.Scene {
         this.keysDown.clear();
         this.physics.pause();
 
+        // Mostrar mensaje debajo del HUD del ganador
+        if (winner === 'bolt') {
+            this.roundMessage.setPosition(480, 70);
+            this.roundMessage.setColor('#38caff');
+
+        } else if (winner === 'rivet') {
+            this.roundMessage.setPosition(480, 70);
+            this.roundMessage.setColor('#ff5577');
+
+        } else {
+            // Empate: mensaje centrado
+            this.roundMessage.setPosition(480, 70);
+            this.roundMessage.setColor('#ffcc66');
+        }
+
+
+
+
+
+
+
+
         if (winner) {
             this.scores[winner]++;
 
@@ -698,11 +739,44 @@ class GameScene extends Phaser.Scene {
         // Actualizar indicadores visuales
         this.updateRoundMarkers();
 
+        // Ocultar nombre de arena al terminar la ronda
+            if (this.arenaNameTimer) {
+                this.arenaNameTimer.remove();
+            }
+
+            this.arenaNameText.setVisible(false);
+
+            // Comprobar si ha terminado la partida
+            const matchFinished = winner && this.scores[winner] >= 3;
+
+            // Preparar mensaje
+            let message;
+
+            if (!winner) {
+                message = '¡EMPATE! SE REPITE LA RONDA';
+            } else if (matchFinished) {
+                message = `¡${winner.toUpperCase()} GANA LA PARTIDA!`;
+            } else {
+                message = `¡RONDA PARA ${winner.toUpperCase()}!`;
+            }
+
+            // Color según el ganador
+    
+
+            const color = winner === 'bolt' ? '#38caff'
+                : winner === 'rivet' ? '#ff5577'
+                : '#ffcc66';
+
+            this.roundMessage
+                .setText(message)
+                .setColor(color)
+                .setVisible(true);
+
         // Comprobar final de partida
         if (winner && this.scores[winner] >= 3) {
-            this.roundMessage.setText(
-                `¡${winner.toUpperCase()} GANA LA PARTIDA!`
-            );
+           
+
+         
 
             this.time.delayedCall(1800, () => {
                 this.physics.resume();
@@ -716,11 +790,6 @@ class GameScene extends Phaser.Scene {
             return;
         }
 
-        this.roundMessage.setText(
-            winner
-                ? `¡RONDA PARA ${winner.toUpperCase()}!`
-                : '¡EMPATE! SE REPITE LA RONDA'
-        );
 
         // Preparar siguiente ronda
         this.time.delayedCall(1800, () => {
@@ -745,7 +814,13 @@ class GameScene extends Phaser.Scene {
         // Reconstruir la arena y reiniciar los personajes
         this.buildArena(this.arenaOrder[this.arenaIndex]);
 
-        this.roundMessage.setText(`RONDA ${this.roundNumber}`);
+        // Actualizar indicador de ronda
+        this.roundImage.setFrame(
+            Phaser.Math.Clamp(this.roundNumber - 1, 0, 4)
+        );
+
+        // Ocultar mensaje de la ronda anterior
+        this.roundMessage.setVisible(false);
 
         this.keysDown.clear();
         this.physics.resume();

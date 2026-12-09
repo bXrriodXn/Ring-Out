@@ -1,9 +1,9 @@
 // Este archivo contiene Notas para
-// facilitar la comprensi�n entre miembros del equipo.
+// facilitar la comunicación entre miembros del equipo.
 
 
 // Objeto de JavaScript que contiene
-// las opciones con las que arrancar� Phaser.
+// las opciones con las que arranca Phaser.
 
 const config = {
     type: Phaser.AUTO,
@@ -27,7 +27,7 @@ const config = {
         default: 'arcade',
         arcade: {
             gravity: { y: 1000 },
-            debug: true
+            debug: false
         }
     },
 
