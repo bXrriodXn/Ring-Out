@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "serve . -l 3000",
-    "start": "npm run dev"
+    "start": "npm run dev",
+    "server": "node server/index.js"
   },
   "repository": {
     "type": "git",
@@ -21,5 +22,13 @@
   "homepage": "https://github.com/bXrriodXn/Ring-Out#readme",
   "devDependencies": {
     "serve": "^14.2.6"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+
+  "engines": {
+    "node": ">=22"
   }
+
 }
